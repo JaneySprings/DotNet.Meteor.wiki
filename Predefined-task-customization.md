@@ -1,56 +1,64 @@
-* [Сustomizing default build task](#сustomizing-default-build-task)
-* [Multiple tasks](#multiple-tasks)
-* [Customize preLaunchTask](#customize-prelaunchtask)
-* [Multiple launch configurations](#multiple-launch-configurations)
+- [Сustomize the Default Build Task](#сustomize-the-default-build-task)
+- [Create Multiple Tasks](#create-multiple-tasks)
+- [Customize preLaunchTask](#customize-prelaunchtask)
+- [Create Multiple Launch Cnfigurations](#create-multiple-launch-cnfigurations)
 
-## Сustomizing default build task
+## Сustomize the Default Build Task
 
-Для кастомизации таски сборки, в Visual Studio Code откройте command palette (on Windows and Linux `ctrl + shift + P`, on MacOS `command + shift + P`). Набирите в поиске `Configure Default Build Task`:
+To customize the default build task, preform the following steps:
 
-![](img/img1.png)
+1. In the VSCode, open command palette (`ctrl + shift + P` on Windows/Linux, `command + shift + P`  on MacOS).
 
-В списке выберите `dotnet-meteor: Build`:
+2. In the opened panel, type in the `Configure Default Build Task`:
 
-![](img/img2.png)
+    ![](img/img1.png)
 
-В вашем проекте появиться новый файл `tasks.json`:
-```
-{
-	"version": "2.0.0",
-	"tasks": [
-		{
-			"type": "dotnet-meteor.task",
-			"target": "Build",
-			"problemMatcher": [],
-			"label": "dotnet-meteor: Build",
-			"group": {
-				"kind": "build",
-				"isDefault": true
-			}
-		}
-	]
-}
-```
-Вы можете добавить свои параметры для MSBuild, добавив опцию `args`:
-```
-"type": "dotnet-meteor.task",
-"target": "Build",
-"problemMatcher": [],
-"label": "dotnet-meteor: Build",
-"args": [
-	"-p:MyCustomBuildOption=value"
-],
-"group": {
-    "kind": "build",
-    "isDefault": true
-}
-```
-Также вы можете изменить свойство `target` на `Publish`. Тогда перед запуском будет выполнятья команда `dotnet publish` вместо `dotnet build`. Этим удобно пользоваться, когда вы хотите собрать финальную версию приложения для публикации.
+3. Select `dotnet-meteor: Build` from the list:
 
-## Multiple tasks
+    ![](img/img2.png)
 
-Если вы хотите создать несколько task с разными настройками, просто продублируете стандартную `dotnet-meteor.task` необходимое количетсво раз:
-```
+    This will add the `tasks.json` file to your project:
+
+    ```json
+    {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "type": "dotnet-meteor.task",
+                "target": "Build",
+                "problemMatcher": [],
+                "label": "dotnet-meteor: Build",
+                "group": {
+                    "kind": "build",
+                    "isDefault": true
+                }
+            }
+        ]
+    }
+    ```
+1. Specify a custom pre-build parameter in the `args` section of the `tasks.json` file.
+ 
+    ```json
+    "type": "dotnet-meteor.task",
+    "target": "Build",
+    "problemMatcher": [],
+    "label": "dotnet-meteor: Build",
+    "args": [
+        "-p:MyCustomBuildOption=value"
+    ],
+    "group": {
+        "kind": "build",
+        "isDefault": true
+    }
+    ```
+
+    You can also change the `target` property value to `Publish`. In this case, before running the application, `dotnet` will run the `publish` command instead of the `build`. It is similar to the Visual Studio's `Publish` build configuration. 
+
+## Create Multiple Tasks
+
+You can duplicate the default build task and change any of the task setting. The following code snippet contains the default and custom publish tasks:
+
+```json
 {
 	"version": "2.0.0",
 	"tasks": [
@@ -74,73 +82,82 @@
 	]
 }
 ```
-Task `dotnet-meteor: Build` будет выполняться перед запуском приложения. Чтобы запустить `Custom publish task`, в command palette напишите `Run Task`. Из предложенного списка вы можете запустить `Custom publish task`:
+
+To run the custom build task, type in the `Run Task` in the VSCode command palette, and choose the task:
 
 ![](img/img3.png)
 
 ## Customize preLaunchTask
 
-Создайте [launch.json файл](https://github.com/JaneySprings/DotNet.Meteor/blob/main/README.md). По умолчанию создается стандартный шаблон:
-```
-{
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": ".NET Meteor Debugger",
-            "type": "dotnet-meteor.debugger",
-            "request": "launch",
-            "preLaunchTask": "dotnet-meteor: Build"
-        }
-    ]
-}
-```
-Вы можете изменить значение свойства `preLaunchTask` на имя вашей кастомной task. Например создадим новую task в файле `tasks.json`
-```
-{
-	"version": "2.0.0",
-	"tasks": [
-		{
-			"type": "dotnet-meteor.task",
-			"target": "Build",
-			"problemMatcher": [],
-			"label": "My custom task",
-            "args": [ "-p:MyCustomProperty=value" ],
-		}
-	]
-}
-```
-Теперь мы можем запускать ее перез запуском приложения, изменив свойство `preLaunchTask` в файле `launch.json`:
-```
-{
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": ".NET Meteor Debugger",
-            "type": "dotnet-meteor.debugger",
-            "request": "launch",
-            "preLaunchTask": "My custom task"
-        }
-    ]
-}
-```
-Вы также можете полностью убрать `preLaunchTask` и собирать проект сами, когда вам нужно:
-```
-{
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": ".NET Meteor Debugger",
-            "type": "dotnet-meteor.debugger",
-            "request": "launch"
-        }
-    ]
-}
-```
+1. Create the [launch.json](https://github.com/JaneySprings/DotNet.Meteor/blob/main/README.md) file. The following code sample contains its default content:
 
-## Multiple launch configurations
+    ```json
+    {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": ".NET Meteor Debugger",
+                "type": "dotnet-meteor.debugger",
+                "request": "launch",
+                "preLaunchTask": "dotnet-meteor: Build"
+            }
+        ]
+    }
+    ```
 
-Вы можете создать несколько launch конфигураций для разных сценариев:
-```
+1. You can set the `preLaunchTask`'s value to your task's name. The following code sample defines a new task in the `tasks.json` file:
+
+    ```json
+    {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "type": "dotnet-meteor.task",
+                "target": "Build",
+                "problemMatcher": [],
+                "label": "My custom task",
+                "args": [ "-p:MyCustomProperty=value" ],
+            }
+        ]
+    }
+    ```
+
+1. Now you can register this task in the `launsh.json` file to run it before the application startup:
+
+    ```json
+    {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": ".NET Meteor Debugger",
+                "type": "dotnet-meteor.debugger",
+                "request": "launch",
+                "preLaunchTask": "My custom task"
+            }
+        ]
+    }
+    ```
+
+2. *Optional step*. You can remove the `preLaunchTask` parameter and build the project only when you call the build command:
+
+    ```json
+    {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": ".NET Meteor Debugger",
+                "type": "dotnet-meteor.debugger",
+                "request": "launch"
+            }
+        ]
+    }
+    ```
+
+## Create Multiple Launch Cnfigurations
+
+You can lanch multiple launch configurations for different run scenarios:
+
+```json
 {
     "version": "0.2.0",
     "configurations": [
@@ -164,6 +181,7 @@ Task `dotnet-meteor: Build` будет выполняться перед зап�
     ]
 }
 ```
-Откройте `Run and debug` секцию в боковой панели и выберите нужную конфигурацию из списка:
+
+Open the side bar's `Run and debug` tab and select a launch configuration from the drop-down list:
 
 ![](img/img4.png)

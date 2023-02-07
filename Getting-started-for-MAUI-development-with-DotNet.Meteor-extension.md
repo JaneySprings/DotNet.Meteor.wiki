@@ -1,69 +1,85 @@
-* [Общая часть](#общая-часть)
-* [Настройка окружения для WinUI разработки](#настройка-окружения-для-winui-разработки)
-* [Настройка окружения для MacOS и iOS разработки](#настройка-окружения-для-macos-и-ios-разработки)
-* [Настройка окружения для Android разработки](#настройка-окружения-для-android-разработки)
-* [Создание нового MAUI приложения](#cоздание-нового-maui-приложения)
+- [Prerequisites](#prerequisites)
+- [Environment Setup](#environment-setup)
+	- [To Develop WinUI Applications](#to-develop-winui-applications)
+	- [To Develop MacOS/iOS Applications](#to-develop-macosios-applications)
+	- [To Develop Android Applications](#to-develop-android-applications)
+- [Create a MAUI Application](#create-a-maui-application)
 
-## Общая часть
+## Prerequisites
 
-Необходимо установить [актуальную версию .NET](https://dotnet.microsoft.com/en-us/download) с официального сайта Microsoft. По всем возникающим проблемам смотрите [.NET installation guide](https://learn.microsoft.com/en-us/dotnet/core/install). После установки, в терминале будет доступна команда `dotnet`:
+The [latest .NET version](https://dotnet.microsoft.com/en-us/download). Please refer to the [.NET installation guide](https://learn.microsoft.com/en-us/dotnet/core/install) if you faced any issues.
+
+Afer installing, run the `dotnet --version` command in terminal to make sure that everything is installed correctly:
+
 ```
 > dotnet --version
 7.0.102
 ```
 
-## Настройка окружения для WinUI разработки
+## Environment Setup
+### To Develop WinUI Applications
 
-Для разработки необходимо установить `maui-windows` workload. В консоли Windows выполните следующую команду:
-```
-> dotnet workload install maui-windows
-```
-Когда процесс установки закончится, можно переходить к [созданию нового MAUI приложения](#cоздание-нового-maui-приложения).
+1. In the Windows command line, call the following command to install the `maui-windows` workload:
 
-## Настройка окружения для MacOS и iOS разработки
+	```
+	> dotnet workload install maui-windows
+	```
 
-Для сборки приложений необходимо установить [XCode](https://apps.apple.com/us/app/xcode/id497799835). Если вы хотите разрабатывать MacOS приложения, в терминале выполните команду:
-```
-> sudo dotnet workload install maui-maccatalyst
-```
-Если вы хотите разрабатывать iOS приложения, выполните:
-```
-> sudo dotnet workload install maui-ios
-```
-Когда процесс установки закончится, можно переходить к [созданию нового MAUI приложения](#cоздание-нового-maui-приложения).
+2. Now you can [create a MAUI application](#create-a-maui-application).
 
-## Настройка окружения для Android разработки
+### To Develop MacOS/iOS Applications
 
-Необходимо установить [Java Runtime Environment](https://learn.microsoft.com/en-us/java/openjdk/download) и Android SDK. Проще всего установить Android SDK вместе с [Android Studio](https://developer.android.com/studio). Если вы не хотите устанавливать лишнюю программу, вы можете использовать [commandline-tools](https://developer.android.com/studio/command-line) для установки Android SDK. Если вы хотите тестировать свое приложение на эмуляторе Android, то нужно также [создать новый виртуальный девайс (AVD)](https://developer.android.com/studio/run/managing-avds). 
-Для установки `maui-android`, в терминале выполните следующую команду для Windows:
-```
-> dotnet workload install maui-android
-```
-Для MacOS и Linux:
-```
-> sudo dotnet workload install maui-android
-```
-Когда процесс установки закончится, можно переходить к [созданию нового MAUI приложения](#cоздание-нового-maui-приложения).
+1. Install [XCode](https://apps.apple.com/us/app/xcode/id497799835).
+2. If you want to develop MacOS applications (mac-catalyst), run the following terminal command:
+   
+	```
+	> sudo dotnet workload install maui-maccatalyst
+	```
 
-## Cоздание нового MAUI приложения
+	*or*
 
-Создайте новую папку для вашего приложения и переидите в неё в терминале, после чего выполните следующую команду:
-```
-> dotnet new maui
-```
-Откройте эту папку в Visual Studio Code и отредактируйте .csproj файл, убрав неиспользуемые платформы:
-```
-<Project Sdk="Microsoft.NET.Sdk">
-	<PropertyGroup>
-        <!-- Remove unused platforms -->
-		<TargetFrameworks>net7.0-android;net7.0-ios</TargetFrameworks>
-		
-        ...
+	Run the following terminal command to install the iOS workload:
+	
+	```
+	> sudo dotnet workload install maui-ios
+	```
 
-        <!-- Remove unused os versions -->
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">11.0</SupportedOSPlatformVersion>
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
-	</PropertyGroup>
-```
-Также в папке `Platforms` удалите неиспользуемые платформы. 
-Готово! Теперь можно [запускать приложение](https://github.com/JaneySprings/DotNet.Meteor/blob/main/README.md).
+3. Now you can [create a MAUI application](#create-a-maui-application).
+
+### To Develop Android Applications
+
+1. Install the [Java Runtime Environment](https://learn.microsoft.com/en-us/java/openjdk/download)
+2. Install the Android SDK. The easiest way to install it, is install the [Android Studio](https://developer.android.com/studio). If you want to install only the Android SDK, use the [commandline-tools](https://developer.android.com/studio/command-line).
+3. To test your application on Android Emulator, create a [Android Virtual Device (AVD)](https://developer.android.com/studio/run/managing-avds). 
+4. Call the following command to install workload for .NET MAUI Android development:
+   * Windows
+		```
+		> dotnet workload install maui-android
+		```
+	* MacOS/Linux
+		```
+		> sudo dotnet workload install maui-android
+		```
+5. Now you can [create a MAUI application](#create-a-maui-application).
+
+## Create a MAUI Application
+
+1. Create a folder.
+2. Navigate to that folder in tarminal.
+3. Call the `dotnet new maui` command to create an application
+4. *Optional Step*. Open the folder in VSCode and remove unnecessary platfroms from the `.csproj` file:
+	```xml
+	<Project Sdk="Microsoft.NET.Sdk">
+		<PropertyGroup>
+			<!-- Remove unused platforms -->
+			<TargetFrameworks>net7.0-android;net7.0-ios</TargetFrameworks>
+			
+			...
+
+			<!-- Remove unused os versions -->
+			<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">11.0</SupportedOSPlatformVersion>
+			<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		</PropertyGroup>
+	```
+5. *Optional Step*. Remove unnecessary platforms from the project's `Platforms` folder.
+6. Sweet! Now you can [run the application](https://github.com/JaneySprings/DotNet.Meteor/blob/main/README.md) or [customze run tasks](Predefined-task-customization.md).
