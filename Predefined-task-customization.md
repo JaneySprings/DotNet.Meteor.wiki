@@ -62,23 +62,23 @@ You can duplicate the default build task and change any of the task setting. The
 {
 	"version": "2.0.0",
 	"tasks": [
-		{   //Default build task
-			"type": "dotnet-meteor.task",
-			"target": "Build",
-			"problemMatcher": [],
-			"label": "dotnet-meteor: Build",
-			"group": {
-				"kind": "build",
-				"isDefault": true
-			}
-		},
-        {   //Custom publish task
-			"type": "dotnet-meteor.task",
-			"target": "Publish",
-			"problemMatcher": [],
-            "args": [ "-p:MyReleaseProperty=value" ],
-			"label": "Custom publish task"
+	    {   //Default build task
+		"type": "dotnet-meteor.task",
+		"target": "Build",
+		"problemMatcher": [],
+		"label": "dotnet-meteor: Build",
+		"group": {
+			"kind": "build",
+			"isDefault": true
 		}
+	    },
+            {   //Custom publish task
+		"type": "dotnet-meteor.task",
+		"target": "Publish",
+		"problemMatcher": [],
+                "args": [ "-p:MyReleaseProperty=value" ],
+		"label": "Custom publish task"
+	    }
 	]
 }
 ```
