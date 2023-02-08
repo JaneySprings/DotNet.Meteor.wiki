@@ -122,7 +122,7 @@ To run the custom build task, type in the `Run Task` in the VSCode command palet
     }
     ```
 
-1. Now you can register this task in the `launsh.json` file to run it before the application startup:
+1. Now you can register this task in the `launch.json` file to run it before the application startup:
 
     ```json
     {
@@ -153,7 +153,7 @@ To run the custom build task, type in the `Run Task` in the VSCode command palet
     }
     ```
 
-## Create Multiple Launch Cnfigurations
+## Create Multiple Launch Configurations
 
 You can lanch multiple launch configurations for different run scenarios:
 
