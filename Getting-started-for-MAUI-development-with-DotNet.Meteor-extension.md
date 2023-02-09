@@ -17,7 +17,7 @@ Afer installing, run the `dotnet --version` command in terminal to make sure tha
 ```
 
 ## Environment Setup
-### To Develop WinUI Applications
+### Develop WinUI Applications
 
 1. In the Windows command line, call the following command to install the `maui-windows` workload:
 
@@ -27,31 +27,31 @@ Afer installing, run the `dotnet --version` command in terminal to make sure tha
 
 2. Now you can [create a MAUI application](#create-a-maui-application).
 
-### To Develop MacOS/iOS Applications
+### Develop MacOS/iOS Applications
 
 1. Install [XCode](https://apps.apple.com/us/app/xcode/id497799835).
-2. If you want to develop MacOS applications (mac-catalyst), run the following terminal command:
+2. Install the required workload:
+   * Run the following terminal command if you develop MacOS applications (**mac-catalyst**):
    
 	```
 	> sudo dotnet workload install maui-maccatalyst
 	```
 
-	*or*
 
-	Run the following terminal command to install the iOS workload:
+   * Run the following terminal command if you develop **iOS** workload:
 	
 	```
 	> sudo dotnet workload install maui-ios
 	```
 
-3. Now you can [create a MAUI application](#create-a-maui-application).
+3. [Create your MAUI application](#create-a-maui-application).
 
-### To Develop Android Applications
+### Develop Android Applications
 
-1. Install the [Java Runtime Environment](https://learn.microsoft.com/en-us/java/openjdk/download)
-2. Install the Android SDK. The easiest way to install it, is install the [Android Studio](https://developer.android.com/studio). If you want to install only the Android SDK, use the [commandline-tools](https://developer.android.com/studio/command-line).
+1. Install the [Java Runtime Environment](https://learn.microsoft.com/en-us/java/openjdk/download).
+2. Install the Android SDK. The easiest way to install it, is install the [Android Studio](https://developer.android.com/studio). To install the Android SDK only, use the [commandline-tools](https://developer.android.com/studio/command-line).
 3. To test your application on Android Emulator, create a [Android Virtual Device (AVD)](https://developer.android.com/studio/run/managing-avds). 
-4. Call the following command to install workload for .NET MAUI Android development:
+4. Call the following command to install a .NET MAUI Android development workload:
    * Windows
 		```
 		> dotnet workload install maui-android
@@ -60,13 +60,13 @@ Afer installing, run the `dotnet --version` command in terminal to make sure tha
 		```
 		> sudo dotnet workload install maui-android
 		```
-5. Now you can [create a MAUI application](#create-a-maui-application).
+5. [Create your MAUI application](#create-a-maui-application).
 
 ## Create a MAUI Application
 
 1. Create a folder.
-2. Navigate to that folder in tarminal.
-3. Call the `dotnet new maui` command to create an application
+2. Navigate to that folder in terminal.
+3. Call the `dotnet new maui` command to create an application.
 4. *Optional Step*. Open the folder in VSCode and remove unnecessary platfroms from the `.csproj` file:
 	```xml
 	<Project Sdk="Microsoft.NET.Sdk">
@@ -82,4 +82,4 @@ Afer installing, run the `dotnet --version` command in terminal to make sure tha
 		</PropertyGroup>
 	```
 5. *Optional Step*. Remove unnecessary platforms from the project's `Platforms` folder.
-6. Sweet! Now you can [run the application](https://github.com/JaneySprings/DotNet.Meteor/blob/main/README.md) or [customze run tasks](Predefined-task-customization.md).
+6. Sweet! Now you can [run the application](https://github.com/JaneySprings/DotNet.Meteor/blob/main/README.md) or [customize run tasks](Predefined-task-customization.md).
