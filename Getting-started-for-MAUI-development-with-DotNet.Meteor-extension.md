@@ -16,15 +16,6 @@ Afer installing, run the `dotnet --version` command in terminal to make sure tha
 7.0.102
 ```
 
-[Mono Runtime](https://www.mono-project.com/download/stable/).
-Afer installing, run the `mono --version` command in terminal to make sure that everything is installed correctly:
-
-```
-> mono --version
-Mono JIT compiler version 6.12.0.188 (2020-02/ca8abcb6bc4 Thu Oct 13 14:26:22 EDT 2022)
-Copyright (C) 2002-2014 Novell, Inc, Xamarin Inc and Contributors. www.mono-project.com
-```
-
 ## Environment Setup
 ### Develop WinUI Applications
 
