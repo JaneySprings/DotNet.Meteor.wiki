@@ -54,3 +54,29 @@ Now you can select this new configuration in the VSCode debug window and run you
 
 ---
 
+## Additional info
+
+You can also change your device settings instead of specifying `program` property in the `launch.json`.
+For example:
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "(simX64) .NET Meteor Debugger",
+            "type": "dotnet-meteor.debugger",
+            "request": "launch",
+            "device": {
+                "serial": "${command:dotnet-meteor.activeDeviceSerial}",
+                "runtime_id": "iossimulator-x64",
+                "platform": "ios",
+                "is_emulator": true,
+            },
+            "preLaunchTask": "Build without runtimeId"
+        }
+    ]
+}
+```
+
+The command `dotnet-meteor.activeDeviceSerial` contains a serial number of the selected device in the status bar.
+For additonal properties, see [device.ts](https://github.com/JaneySprings/DotNet.Meteor/blob/main/src/VSCode.Extension/models/device.ts) file.
