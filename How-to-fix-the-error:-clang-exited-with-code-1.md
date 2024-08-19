@@ -50,7 +50,7 @@ You can leave the `-p:RuntimeIdentifier=` property empty or specify your custom 
 ```
 
 Now you can select this new configuration in the VSCode debug window and run your application.
-[TODO: Image]
+![](img/img4.png)
 
 ---
 
