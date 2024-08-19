@@ -49,7 +49,8 @@ You can leave the `-p:RuntimeIdentifier=` property empty or specify your custom 
 }
 ```
 
-Now you can select this new configuration in the VSCode debug window and run your application.
+3. Now you can select this new configuration in the VSCode debug window and run your application.
+
 ![](img/img4.png)
 
 ---
