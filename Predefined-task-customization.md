@@ -25,7 +25,6 @@ To customize the default build task, preform the following steps:
         "tasks": [
             {
                 "type": "dotnet-meteor.task",
-                "target": "Build",
                 "problemMatcher": [],
                 "label": "dotnet-meteor: Build",
                 "group": {
@@ -40,7 +39,6 @@ To customize the default build task, preform the following steps:
  
     ```json
     "type": "dotnet-meteor.task",
-    "target": "Build",
     "problemMatcher": [],
     "label": "dotnet-meteor: Build",
     "args": [
@@ -52,8 +50,6 @@ To customize the default build task, preform the following steps:
     }
     ```
 
-    You can also change the `target` property value to `Publish`. In this case, before running the application, `dotnet` will run the `publish` command instead of the `build`. It is similar to the Visual Studio's `Publish` build configuration. 
-
 ## Create Multiple Tasks
 
 You can duplicate the default build task and change any of the task setting. The following code snippet contains the default and custom publish tasks:
@@ -64,7 +60,6 @@ You can duplicate the default build task and change any of the task setting. The
 	"tasks": [
 	    {   //Default build task
 		"type": "dotnet-meteor.task",
-		"target": "Build",
 		"problemMatcher": [],
 		"label": "dotnet-meteor: Build",
 		"group": {
@@ -74,7 +69,6 @@ You can duplicate the default build task and change any of the task setting. The
 	    },
             {   //Custom publish task
 		"type": "dotnet-meteor.task",
-		"target": "Publish",
 		"problemMatcher": [],
                 "args": [ "-p:MyReleaseProperty=value" ],
 		"label": "Custom publish task"
@@ -113,7 +107,6 @@ To run the custom build task, type in the `Run Task` in the VSCode command palet
         "tasks": [
             {
                 "type": "dotnet-meteor.task",
-                "target": "Build",
                 "problemMatcher": [],
                 "label": "My custom task",
                 "args": [ "-p:MyCustomProperty=value" ],
