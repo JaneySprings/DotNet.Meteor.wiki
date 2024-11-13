@@ -42,6 +42,6 @@ Open your project in Visual Studio Code and select the iOS device from the dropd
 
 ![image](https://github.com/user-attachments/assets/b6779ccc-e2c8-41ee-8646-493abae67b28)
 
-Press `F5` to build and debug your application on the iOS device. Please note that you need to start the application manually on the iOS device after the build and deployment process is complete. You will see this message in the VSCode:
+Press `F5` to build and debug your application on the iOS device. **Please note that you need to start the application manually on the iOS device after the build and deployment process is complete.** You will see this message in the VSCode:
 
 TODO: Image
