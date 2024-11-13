@@ -24,3 +24,24 @@ $ dotnet --list-sdks
 ```
 
 If the Mac machine doesn't contain the same version of the **.NET SDK** as the Windows machine, you will see the `ILINK` error messages.
+
+## Pair to Mac
+1. Open your project in Visual Studio Code.
+2. Press `Ctrl + Shift + P` to open the command palette.
+3. Find `.NET Meteor: Pair to Mac` and press `Enter`.
+
+![image](https://github.com/user-attachments/assets/99a3b026-1193-482f-98bc-93bd718203b1)
+
+4. Enter the IP address or hostname of your Mac machine.
+5. Enter the username and password of your Mac machine.
+
+The connection information is saved globally and will be used automatically for future connections. If you need to change the connection information, you can do so by running the `.NET Meteor: Pair to Mac` command again.
+
+## Build and debug
+Open your project in Visual Studio Code and select the iOS device from the dropdown list in the status bar. 
+
+![image](https://github.com/user-attachments/assets/b6779ccc-e2c8-41ee-8646-493abae67b28)
+
+Press `F5` to build and debug your application on the iOS device. Please note that you need to start the application manually on the iOS device after the build and deployment process is complete. You will see this message in the VSCode:
+
+TODO: Image
