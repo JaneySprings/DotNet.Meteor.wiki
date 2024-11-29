@@ -7,7 +7,6 @@ By default .NET Meteor uses the runtime identifier that match your PC architectu
     "tasks": [
         {
             "type": "dotnet-meteor.task",
-            "target": "build",
             "label": "Build without runtimeId",
 	    "args": [
                 // It removes auto provided value
